@@ -1,18 +1,15 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { ElectronAPI, IPCChannel } from "@workspace/shared";
+import { ElectronAPI } from "@workspace/shared";
 import { IPC_CHANNELS } from "@workspace/shared/constants/ipc.constants";
 
-const validChannels: IPCChannel[] = [
+const validChannels: string[] = [
   IPC_CHANNELS.APP_VERSION,
   IPC_CHANNELS.APP_PLATFORM,
 ];
 
 const electronAPI: ElectronAPI = {
   platform: process.platform,
-  invoke: async <T = unknown>(
-    channel: IPCChannel,
-    data?: unknown
-  ): Promise<T> => {
+  invoke: async <T = unknown>(channel: string, data?: unknown): Promise<T> => {
     if (validChannels.includes(channel)) {
       return ipcRenderer.invoke(channel, data);
     }
