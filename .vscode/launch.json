@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Electron Main",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron",
+      "windows": {
+        "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron.cmd"
+      },
+      "args": ["apps/main/dist/main.js"],
+      "outputCapture": "std",
+      "env": {
+        "NODE_ENV": "development",
+        "RENDERER_PORT": "5173"
+      },
+      "preLaunchTask": "build:main"
+    },
+    {
+      "name": "Debug Electron Renderer",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}/apps/renderer/src",
+      "timeout": 30000
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug Electron (Main + Renderer)",
+      "configurations": ["Debug Electron Main", "Debug Electron Renderer"]
+    }
+  ]
+}
+
+
+

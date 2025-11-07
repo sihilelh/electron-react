@@ -1,0 +1,90 @@
+appId: com.workspace.electron-app
+productName: Electron React App
+copyright: Copyright © 2025
+
+# Directories
+directories:
+  buildResources: build
+  output: dist
+
+# Main entry point
+# This tells electron-builder where the main process file is located
+files:
+  - apps/main/dist/**/*
+  - apps/renderer/dist/**/*
+  - package.json
+  - "!**/{.git,.vscode,.idea,node_modules,.cache}/**/*"
+  - "!**/{tsconfig.json,*.md}"
+
+# Set the main entry point explicitly
+# electron-builder will look for this path relative to the app root
+extraMetadata:
+  main: apps/main/dist/main.js
+
+# Exclude unnecessary files
+asarUnpack:
+  - "**/*.node"
+
+# Platform-specific configurations
+
+# Windows
+win:
+  target:
+    - nsis
+    - portable
+  icon: build/icon.ico
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+
+# macOS
+mac:
+  target:
+    - dmg
+    - zip
+  icon: build/icon.icns
+  category: public.app-category.utilities
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+# Linux
+linux:
+  target:
+    - AppImage
+    - deb
+    - rpm
+  icon: build/icons
+  category: Utility
+  maintainer: Your Name <your.email@example.com>
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+# Publishing (optional - configure if using auto-updater)
+publish:
+  provider: generic
+  url: https://example.com/updates
+
+# Compression
+compression: normal
+
+# Build resources
+extraResources:
+  - from: "build/extraResources"
+    to: "extraResources"
+    filter:
+      - "**/*"
+

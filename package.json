@@ -1,0 +1,45 @@
+{
+  "name": "electron-react-monorepo",
+  "version": "1.0.0",
+  "description": "Electron + React + TypeScript monorepo boilerplate",
+  "private": true,
+  "type": "module",
+  "main": "apps/main/dist/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n \"RENDERER,ELECTRON\" -c \"blue,green\" \"pnpm:dev:renderer\" \"pnpm:dev:main\"",
+    "dev:renderer": "cd apps/renderer && pnpm dev",
+    "dev:main": "wait-on tcp:5173 && cross-env NODE_ENV=development RENDERER_PORT=5173 electron apps/main/dist/main.js",
+    "build": "pnpm run build:shared && pnpm run build:main && pnpm run build:renderer",
+    "build:main": "cd apps/main && pnpm build",
+    "build:renderer": "cd apps/renderer && pnpm build",
+    "build:shared": "cd shared && pnpm type-check",
+    "watch:main": "cd apps/main && pnpm dev",
+    "type-check": "pnpm --recursive run type-check",
+    "lint": "pnpm --recursive run lint --if-present",
+    "clean": "pnpm --recursive exec -- rimraf dist node_modules/.cache",
+    "package": "pnpm run build && electron-builder",
+    "package:win": "pnpm run build && electron-builder --win",
+    "package:mac": "pnpm run build && electron-builder --mac",
+    "package:linux": "pnpm run build && electron-builder --linux"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "rimraf": "^6.0.1",
+    "typescript": "~5.7.2",
+    "wait-on": "^8.0.5"
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "typescript",
+    "monorepo",
+    "vite",
+    "boilerplate"
+  ],
+  "author": "Sihilel Himasara <sihilelhimasara@gmail.com>",
+  "license": "MIT",
+  "packageManager": "pnpm@10.18.3"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@workspace/main",
+  "version": "1.0.0",
+  "description": "Electron main process",
+  "main": "dist/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "electron": "^33.2.1",
+    "typescript": "~5.7.2"
+  }
+}
