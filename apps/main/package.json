@@ -3,15 +3,19 @@
   "version": "1.0.0",
   "description": "Electron main process",
   "main": "dist/main.js",
-  "type": "module",
+  "type": "commonjs",
   "scripts": {
-    "dev": "tsc --watch",
-    "build": "tsc"
+    "dev": "node build.mjs --watch",
+    "build": "node build.mjs",
+    "type-check": "tsc --noEmit"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@workspace/shared": "workspace:*"
+  },
   "devDependencies": {
     "@types/node": "^22.10.1",
     "electron": "^33.2.1",
+    "esbuild": "^0.25.12",
     "typescript": "~5.7.2"
   }
 }

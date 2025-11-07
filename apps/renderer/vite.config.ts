@@ -1,17 +1,17 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import path from "path";
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  
+
   // Base path for Electron
-  base: './',
-  
+  base: "./",
+
   // Build configuration
   build: {
-    outDir: 'dist',
+    outDir: "dist",
     emptyOutDir: true,
     // Generate sourcemaps for debugging
     sourcemap: true,
@@ -19,12 +19,12 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
+          "react-vendor": ["react", "react-dom"],
         },
       },
     },
   },
-  
+
   // Dev server configuration
   server: {
     port: 5173,
@@ -32,11 +32,11 @@ export default defineConfig({
     // Allow Electron to access the dev server
     cors: true,
   },
-  
+
   // Path aliases to match TypeScript paths
   resolve: {
     alias: {
-      '@shared': path.resolve(__dirname, '../../shared'),
+      "@workspace/shared": path.resolve(__dirname, "../../shared/types/src"),
     },
   },
-})
+});

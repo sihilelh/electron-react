@@ -1,37 +1,52 @@
 import { app, BrowserWindow } from "electron";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { registerIPCHandlers } from "./ipc/ipc.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// __dirname is available in CommonJS (esbuild output)
+// Declare it for TypeScript when source is ESM
+declare const __dirname: string;
 
 let mainWindow: BrowserWindow | null = null;
 
 const createWindow = (): void => {
+  // Get the correct paths for production vs development
+  const isDev = process.env.NODE_ENV === "development";
+
+  // In production (packaged), app.getAppPath() returns the path to app.asar or unpacked app
+  // In development, it returns the project root
+  const appPath = app.getAppPath();
+
+  // Preload path: in both dev and production, it's alongside main.js
+  const preloadPath = isDev
+    ? path.join(__dirname, "preload.js")
+    : path.join(appPath, "apps/main/dist/preload.js");
+  const iconPath = isDev
+    ? path.join(__dirname, "resources/icon.ico")
+    : path.join(appPath, "resources/icon.ico");
+
   // Create the browser window
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
+    icon: iconPath,
     webPreferences: {
-      preload: path.join(__dirname, "preload.js"),
+      preload: preloadPath,
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
-      devTools: process.env.NODE_ENV === "development", // Enable DevTools only in development
+      devTools: isDev, // Enable DevTools only in development
     },
   });
 
   // Load the appropriate URL based on environment
-  if (process.env.NODE_ENV === "development") {
+  if (isDev) {
     // Development: Load from Vite dev server
     const rendererPort = process.env.RENDERER_PORT || "5173";
     mainWindow.loadURL(`http://localhost:${rendererPort}`);
-
-    // Open DevTools in development
-    mainWindow.webContents.openDevTools();
   } else {
     // Production: Load from built files
-    mainWindow.loadFile(path.join(__dirname, "../../renderer/dist/index.html"));
-    mainWindow;
+    const rendererPath = path.join(appPath, "apps/renderer/dist/index.html");
+    mainWindow.loadFile(rendererPath);
   }
 
   // Emitted when the window is closed
@@ -42,6 +57,7 @@ const createWindow = (): void => {
 
 // This method will be called when Electron has finished initialization
 app.whenReady().then(() => {
+  registerIPCHandlers();
   createWindow();
 
   // On macOS it's common to re-create a window when dock icon is clicked
@@ -58,9 +74,3 @@ app.on("window-all-closed", () => {
     app.quit();
   }
 });
-
-// Handle IPC messages here
-// Example:
-// ipcMain.handle('example-channel', async (event, arg) => {
-//   return { success: true, data: arg };
-// });

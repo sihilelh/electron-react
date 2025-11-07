@@ -18,8 +18,10 @@ files:
 
 # Set the main entry point explicitly
 # electron-builder will look for this path relative to the app root
+# Override type to commonjs since main process uses CommonJS
 extraMetadata:
   main: apps/main/dist/main.js
+  type: commonjs
 
 # Exclude unnecessary files
 asarUnpack:
@@ -32,7 +34,7 @@ win:
   target:
     - nsis
     - portable
-  icon: build/icon.ico
+  icon: resources/icon.ico
   artifactName: ${productName}-${version}-${arch}.${ext}
 
 nsis:
@@ -46,12 +48,12 @@ mac:
   target:
     - dmg
     - zip
-  icon: build/icon.icns
+  icon: resources/icon.icns
   category: public.app-category.utilities
   hardenedRuntime: true
   gatekeeperAssess: false
-  entitlements: build/entitlements.mac.plist
-  entitlementsInherit: build/entitlements.mac.plist
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
 
 dmg:
   contents:
@@ -68,7 +70,7 @@ linux:
     - AppImage
     - deb
     - rpm
-  icon: build/icons
+  icon: resources/icons
   category: Utility
   maintainer: Your Name <your.email@example.com>
   artifactName: ${productName}-${version}-${arch}.${ext}
@@ -83,8 +85,7 @@ compression: normal
 
 # Build resources
 extraResources:
-  - from: "build/extraResources"
+  - from: "resources/extraResources"
     to: "extraResources"
     filter:
       - "**/*"
-

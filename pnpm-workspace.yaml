@@ -3,4 +3,4 @@ onlyBuiltDependencies:
 
 packages:
   - "apps/*"
-  - "shared"
+  - "shared/*"

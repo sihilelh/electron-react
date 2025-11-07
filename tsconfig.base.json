@@ -5,7 +5,7 @@
     "lib": ["ES2022"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    
+
     // Type Checking
     "strict": true,
     "noUnusedLocals": true,
@@ -14,32 +14,29 @@
     "noUncheckedIndexedAccess": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
-    
+
     // Emit
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
     "removeComments": false,
     "importHelpers": true,
-    
+    "incremental": true,
+
     // Interop Constraints
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
     "verbatimModuleSyntax": false,
-    
+
     // Completeness
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    
+
     // Path Mapping
     "baseUrl": ".",
     "paths": {
-      "@shared/*": ["./shared/*"],
-      "@workspace/shared": ["./shared/types/index.ts"]
+      "@workspace/shared": ["./shared/types/src/index.ts"]
     }
   }
 }
-
-
-

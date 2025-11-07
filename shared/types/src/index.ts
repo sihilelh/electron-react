@@ -4,6 +4,12 @@
  */
 
 // ============================================================================
+// IPC Constants
+// ============================================================================
+
+export { IPC_CHANNELS } from './constants/ipc.constants.js';
+
+// ============================================================================
 // Electron API Types
 // ============================================================================
 
@@ -13,10 +19,7 @@
  */
 export interface ElectronAPI {
   platform: NodeJS.Platform;
-  // Add more API methods here as needed
-  // Example:
-  // invoke: (channel: string, data?: unknown) => Promise<unknown>;
-  // on: (channel: string, callback: (data: unknown) => void) => void;
+  invoke: <T = unknown>(channel: IPCChannel, data?: unknown) => Promise<T>;
 }
 
 /**
