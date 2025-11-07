@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { ElectronAPI, IPC_CHANNELS, IPCChannel } from "@workspace/shared";
+import { ElectronAPI, IPCChannel } from "@workspace/shared";
+import { IPC_CHANNELS } from "@workspace/shared/constants/ipc.constants";
 
 const validChannels: IPCChannel[] = [
   IPC_CHANNELS.APP_VERSION,

@@ -1,6 +1,7 @@
 import { app, BrowserWindow } from "electron";
 import path from "node:path";
-import { registerIPCHandlers } from "./ipc/ipc.js";
+import { registerIPCHandlers } from "./ipc/ipc";
+import { setupApplicationMenu } from "./misc/menu";
 
 // __dirname is available in CommonJS (esbuild output)
 // Declare it for TypeScript when source is ESM
@@ -57,6 +58,7 @@ const createWindow = (): void => {
 
 // This method will be called when Electron has finished initialization
 app.whenReady().then(() => {
+  setupApplicationMenu();
   registerIPCHandlers();
   createWindow();
 

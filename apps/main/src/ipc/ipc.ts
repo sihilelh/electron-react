@@ -1,4 +1,4 @@
-import { registerVersionHandlers } from "./version.ipc.js";
+import { registerVersionHandlers } from "./version.ipc";
 
 export function registerIPCHandlers(): void {
   registerVersionHandlers();
